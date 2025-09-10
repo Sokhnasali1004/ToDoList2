@@ -1,0 +1,204 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #b7bac0;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    padding: 25px;
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+/* champ de saisi */
+.input-section {
+    display: flex;
+    margin-bottom: 25px;
+}
+/* champ */
+#taskInput {
+    flex: 1;
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 4px 0 0 4px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+#taskInput:focus {
+    border-color: #3498db;
+}
+/* button */
+#addTaskBtn {
+    padding: 12px 20px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+#addTaskBtn:hover {
+    background-color: #2980b9;
+}
+/* cages de reoartition */
+.filters {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.filter-btn {
+    padding: 8px 15px;
+    background-color: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.filter-btn.active {
+    background-color: #3498db;
+    color: white;
+    border-color: #3498db;
+}
+
+#taskList {
+    list-style-type: none;
+}
+/* fait */
+.task-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    border-left: 4px solid #41b951;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.task-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+/* non fait barre*/
+.task-item.done {
+    border-left-color: #000000;
+}
+/* tache texte dans div */
+.task-text {
+    flex: 1;
+    padding: 0 10px;
+    
+}
+/* tache texte barre */
+.task-item.done .task-text {
+    text-decoration: line-through;
+    color: #bd6c5d;
+}
+/* boutton de commande FMS */
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+/* button de commande FMS */
+.btn {
+    padding: 6px 12px;
+    border: rgb(53, 40, 40);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+/* fait/non fait */
+.btn-done {
+    background-color: #27ae60;
+    color: white;
+}
+
+.btn-done:hover {
+    background-color: #219653;
+}
+/* modifier */
+.btn-edit {
+    background-color: #6b8792;
+    color: white;
+}
+
+.btn-edit:hover {
+    background-color: #536870;
+}
+/* supprimer */
+.btn-delete {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.btn-delete:hover {
+    background-color: #c0392b;
+}
+/* champ modifier */
+.edit-input {
+    flex: 1;
+    padding: 8px 10px;
+    border: 2px solid #3498db;
+    border-radius: 4px;
+    font-size: 16px;
+    margin-right: 10px;
+}
+/* texte aucune tache */
+.empty-state {
+    text-align: center;
+    padding: 30px;
+    color: #818f91;
+}
+
+.empty-state.hidden {
+    display:none ;
+}
+
+@media (max-width: 480px) {
+    .input-section {
+        flex-direction: column;
+    }
+    
+    #taskInput {
+        border-radius: 4px;
+        margin-bottom: 10px;
+    }
+    
+    #addTaskBtn {
+        border-radius: 4px;
+    }
+    
+    .task-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .task-actions {
+        margin-top: 10px;
+        align-self: flex-end;
+    }
+}
